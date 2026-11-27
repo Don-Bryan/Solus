@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller Solus - Mantenimiento y Reparación de Bicicletas</title>
+    <!-- Tailwind CSS CDN para estilos utility-first -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Orbitron (títulos cyber) & Rajdhani (texto general) -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Configuración de Tailwind: define los colores cyber y las fuentes personalizadas -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            red: '#E50914',
+                            redHover: '#B20710',
+                            blue: '#0055B8',
+                            blueDark: '#002B66',
+                            cyan: '#00F0FF',
+                            grayLight: '#D1D5DB',
+                            grayDark: '#0B0F19',
+                            panel: '#111827',
+                            border: '#1F2937'
+                        }
+                    },
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Hoja de estilos externa: contiene todos los CSS personalizados -->
+    <link rel="stylesheet" href="Estilo.css">
+</head>
+
+
+<body class="cyber-bg-grid min-h-screen flex flex-col justify-between">
+
+
+    <!-- TOP HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-cyber-grayDark/90 backdrop-blur-md border-b border-cyber-blue/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#inicio" class="flex items-center gap-3 group">
+                <!-- Logo circular con fondo blanco -->
+                <div class="w-12 h-12 bg-white flex items-center justify-center rounded-full overflow-hidden transform group-hover:scale-110 transition-transform duration-300">
+                    <img src="Imagen.png" alt="Logo de la pagina" class="w-full h-full object-contain">
+                </div>
+                <div>
+                    <span class="cyber-title text-2xl font-black text-white tracking-widest block leading-none">SOLUS</span>
+                    <span class="text-xs font-bold text-cyber-grayLight tracking-widest uppercase block text-cyber-cyan">Taller de Bicicletas</span>
+                </div>
+            </a>
+
+
+            <!-- Desktop Nav Items -->
+            <nav class="hidden md:flex items-center space-x-8 font-semibold text-lg">
+                <a href="#inicio" class="hover:text-cyber-red transition-colors flex items-center gap-2"><i class="fa-solid fa-house text-sm text-cyber-blue"></i> Inicio</a>
+                <a href="#servicios" class="hover:text-cyber-red transition-colors flex items-center gap-2"><i class="fa-solid fa-wrench text-sm text-cyber-blue"></i> Servicios</a>
+                <a href="#reservar" class="hover:text-cyber-red transition-colors flex items-center gap-2"><i class="fa-solid fa-calendar-check text-sm text-cyber-blue"></i> Reservar Cita</a>
+                <a href="#contacto" class="hover:text-cyber-red transition-colors flex items-center gap-2"><i class="fa-solid fa-location-dot text-sm text-cyber-blue"></i> Contacto</a>
+            </nav>
+
+
+            <!-- CTA Button -->
+            <div class="hidden md:block">
+                <a href="#reservar" class="cyber-btn-red text-white font-bold py-2 px-6 uppercase text-sm tracking-wider inline-block">
+                    <i class="fa-solid fa-bolt mr-2"></i>Agendar Ahora
+                </a>
+            </div>
+
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white hover:text-cyber-red focus:outline-none text-2xl p-2">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cyber-panel border-b border-cyber-red px-4 pt-2 pb-6 space-y-3">
+            <a href="#inicio" class="mobile-link block px-3 py-2 rounded text-base font-semibold hover:bg-cyber-blueDark"><i class="fa-solid fa-house mr-2 text-cyber-cyan"></i>Inicio</a>
+            <a href="#servicios" class="mobile-link block px-3 py-2 rounded text-base font-semibold hover:bg-cyber-blueDark"><i class="fa-solid fa-wrench mr-2 text-cyber-cyan"></i>Servicios</a>
+            <a href="#reservar" class="mobile-link block px-3 py-2 rounded text-base font-semibold hover:bg-cyber-blueDark"><i class="fa-solid fa-calendar-check mr-2 text-cyber-cyan"></i>Reservar Cita</a>
+            <a href="#contacto" class="mobile-link block px-3 py-2 rounded text-base font-semibold hover:bg-cyber-blueDark"><i class="fa-solid fa-location-dot mr-2 text-cyber-cyan"></i>Contacto</a>
+        </div>
+    </header>
+
+
+    <main class="flex-grow">
+        <!-- HERO SECTION -->
+        <section id="inicio" class="relative py-20 lg:py-28 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <!-- Grid cambiado a una sola columna -->
+                <div class="grid md:grid-cols-1 gap-12 items-center">
+                    <div>
+                        <div class="inline-flex items-center gap-2 bg-cyber-blue/20 border border-cyber-blue text-cyber-cyan px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wider mb-6">
+                            <span class="w-2 h-2 rounded-full bg-cyber-red animate-ping"></span>
+                            Soluciones Mecánicas de Alta Precision
+                        </div>
+                        <h1 class="cyber-title text-4xl sm:text-6xl font-black text-white leading-tight mb-6">
+                            TRANSFORMA EL RENDIMIENTO DE TU <span class="text-cyber-red">BICICLETA</span>
+                        </h1>
+                        <p class="text-gray-300 text-lg sm:text-xl mb-8 font-medium">
+                            En <strong class="text-white">Taller Solus</strong> le brindamos a tu equipo el mantenimiento perfecto con la máxima potencia cybertroniana. Garantizamos durabilidad, velocidad y precisión en cada rodada.
+                        </p>
+
+
+                        <!-- Core Highlights Badges -->
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-8">
+                            <div class="bg-cyber-panel/80 p-3 rounded border-l-4 border-cyber-red">
+                                <span class="text-xs text-gray-400 block uppercase font-bold">Capacidad Diaria</span>
+                                <span class="text-lg font-black text-white">Máx. 30 Clientes</span>
+                            </div>
+                            <div class="bg-cyber-panel/80 p-3 rounded border-l-4 border-cyber-blue">
+                                <span class="text-xs text-gray-400 block uppercase font-bold">Garantía Total</span>
+                                <span class="text-lg font-black text-white">1 Año Completo</span>
+                            </div>
+                            <div class="bg-cyber-panel/80 p-3 rounded border-l-4 border-cyber-cyan col-span-2 sm:col-span-1">
+                                <span class="text-xs text-gray-400 block uppercase font-bold">Horarios</span>
+                                <span class="text-lg font-black text-white">6:00 AM - 4:00 PM</span>
+                            </div>
+                        </div>
+
+
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#reservar" class="cyber-btn-red text-center text-white font-bold py-4 px-8 text-lg uppercase tracking-wider">
+                                <i class="fa-solid fa-calendar-plus mr-2"></i> Reservar Mi Cita
+                            </a>
+                            <a href="#servicios" class="cyber-btn-blue text-center text-white font-bold py-4 px-8 text-lg uppercase tracking-wider">
+                                <i class="fa-solid fa-list-check mr-2"></i> Ver Tarifario
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SERVICES SECTION -->
+        <section id="servicios" class="py-20 bg-cyber-panel/40 border-y border-cyber-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="cyber-title text-3xl sm:text-5xl font-black text-white mb-4">
+                        NUESTROS <span class="text-cyber-red">SERVICIOS</span> Y TARIFAS
+                    </h2>
+                    <p class="text-gray-300 text-lg">
+                        Mantenimiento preventivo y correctivo especializado. Si tu reparación requiere repuestos no disponibles en tienda, los conseguimos en un tiempo estimado de <strong>3 días hábiles</strong>.
+                    </p>
+                </div>
+
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Maintenance Category -->
+                    <div class="cyber-card p-6 sm:p-8 cyber-border-blue relative">
+                        <div class="flex items-center gap-4 mb-6 pb-4 border-b border-gray-700">
+                            <div class="p-3 bg-cyber-blue/20 text-cyber-cyan text-2xl rounded">
+                                <i class="fa-solid fa-oil-can"></i>
+                            </div>
+                            <div>
+                                <h3 class="cyber-title text-2xl text-white">MANTENIMIENTO Y ENGRASE</h3>
+                                <p class="text-xs text-cyber-grayLight">Optimización integral del sistema mecánico</p>
+                            </div>
+                        </div>
+
+
+                        <ul class="space-y-4">
+                            <li class="flex justify-between items-center bg-cyber-grayDark/60 p-4 rounded border border-gray-800 hover:border-cyber-blue transition-colors">
+                                <div>
+                                    <h3 class="font-bold text-lg text-white">Engrase General</h3>
+                                    <p class="text-xs text-gray-400">Lubricación básica para cadena y componentes visibles</p>
+                                </div>
+                                <span class="cyber-title text-2xl font-bold text-cyber-cyan">$5.00</span>
+                            </li>
+                            <li class="flex justify-between items-center bg-cyber-grayDark/60 p-4 rounded border border-gray-800 hover:border-cyber-blue transition-colors">
+                                <div>
+                                    <h3 class="font-bold text-lg text-white">Engrase Completo</h3>
+                                    <p class="text-xs text-gray-400">Desmontaje, limpieza profunda y engrase total de masas y ejes</p>
+                                </div>
+                                <span class="cyber-title text-2xl font-bold text-cyber-cyan">$8.00</span>
+                            </li>
+                            <li class="flex justify-between items-center bg-cyber-grayDark/60 p-4 rounded border border-gray-800 hover:border-cyber-blue transition-colors">
+                                <div>
+                                    <h3 class="font-bold text-lg text-white">Engrase de Sistema de Frenos</h3>
+                                    <p class="text-xs text-gray-400">Mantenimiento de cables, fundas y pivotes</p>
+                                </div>
+                                <span class="cyber-title text-2xl font-bold text-cyber-cyan">$4.00</span>
+                            </li>
+                            <li class="flex justify-between items-center bg-cyber-grayDark/60 p-4 rounded border border-gray-800 hover:border-cyber-blue transition-colors">
+                                <div>
+                                    <h3 class="font-bold text-lg text-white">Alineado de Rin</h3>
+                                    <p class="text-xs text-gray-400">Centrado, nivelación y ajuste de tensión de rayos</p>
+                                </div>
+                                <span class="cyber-title text-2xl font-bold text-cyber-cyan">$15.00</span>
+                            </li>
+                        </ul>
+                    </div>
+
+
+                    <!-- Repair Category -->
+                    <div class="cyber-card p-6 sm:p-8 cyber-border-red relative">
+                        <div class="flex items-center gap-4 mb-6 pb-4 border-b border-gray-700">
+                            <div class="p-3 bg-cyber-red/20 text-cyber-red text-2xl rounded">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                            <div>
+                                <h3 class="cyber-title text-2xl text-white">REPARACIONES Y CAMBIOS</h3>
+                                <p class="text-xs text-cyber-grayLight">Soluciones rápidas con 1 año de garantía</p>
+                            </div>
+                        </div>
+
+
+                        <ul class="space-y-4">
+                            <li class="flex justify-between items-center bg-cyber-grayDark/60 p-4 rounded border border-gray-800 hover:border-cyber-red transition-colors">
+                                <div>
+                                    <h3 class="font-bold text-lg text-white">Parchado de Neumático</h3>
+                                    <p class="text-xs text-gray-400">Reparación inmediata de punciones</p>
+                                </div>
+                                <span class="cyber-title text-2xl font-bold text-cyber-red">$2.00</span>
+                            </li>
+                            <li class="flex justify-between items-center bg-cyber-grayDark/60 p-4 rounded border border-gray-800 hover:border-cyber-red transition-colors">
+                                <div>
+                                    <h3 class="font-bold text-lg text-white">Cambio de Neumático</h3>
+                                    <p class="text-xs text-gray-400">Reemplazo de cámara interna</p>
+                                </div>
+                                <span class="cyber-title text-2xl font-bold text-cyber-red">$10.00</span>
+                            </li>
+                            <li class="flex justify-between items-center bg-cyber-grayDark/60 p-4 rounded border border-gray-800 hover:border-cyber-red transition-colors">
+                                <div>
+                                    <h3 class="font-bold text-lg text-white">Pintado de Rines</h3>
+                                    <p class="text-xs text-gray-400">Acabado protector estético por unidad</p>
+                                </div>
+                                <span class="cyber-title text-2xl font-bold text-cyber-red">$5.00</span>
+                            </li>
+                            <li class="flex justify-between items-center bg-cyber-grayDark/60 p-4 rounded border border-gray-800 hover:border-cyber-red transition-colors">
+                                <div>
+                                    <h3 class="font-bold text-lg text-white">Cambio de Llanta</h3>
+                                    <p class="text-xs text-gray-400">Instalación y montaje de cubierta exterior</p>
+                                </div>
+                                <span class="cyber-title text-2xl font-bold text-cyber-red">$15.00</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+
+                <!-- Business Rules Info Notice -->
+                <div class="mt-12 bg-cyber-panel border-l-4 border-cyber-cyan p-6 rounded-r shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <i class="fa-solid fa-circle-info text-cyber-cyan text-3xl flex-shrink-0"></i>
+                        <div>
+                            <h3 class="font-bold text-white text-lg font-orbitron">POLÍTICA DE REPUESTOS Y GARANTÍAS</h3>
+                            <p class="text-sm text-gray-300">
+                                En caso de requerir un repuesto especial fuera de stock, el tiempo estimado de entrega e instalación es de <strong>3 días hábiles</strong>. ¡Todas nuestras reparaciones incluyen 1 año de garantía escrita!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- BOOKING / APPOINTMENT SECTION -->
+        <!-- Aquí se inserta el formulario completo generado por javascript.js -->
+        <section id="reservar" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <div class="inline-block bg-cyber-red/20 text-cyber-red border border-cyber-red px-4 py-1 rounded text-xs font-bold tracking-widest uppercase mb-3">
+                        SISTEMA DE CITAS INTERACTIVO
+                    </div>
+                    <h2 class="cyber-title text-3xl sm:text-5xl font-black text-white mb-4">
+                        RESERVA TU <span class="text-cyber-blue">TURNO</span>
+                    </h2>
+                    <p class="text-gray-300 text-lg">
+                        Selecciona el mes, día y hora disponible. Recuerda que tenemos un cupo estricto de **máximo 30 clientes por día** para garantizar la mejor calidad de servicio.
+                    </p>
+                </div>
+
+
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    <!-- Contenedor principal del formulario: su contenido es reemplazado dinámicamente por javascript.js -->
+                    <div class="lg:col-span-8 cyber-card p-6 sm:p-8 cyber-border-blue" id="formulario-container">
+                        <!-- El contenido de este div se genera automáticamente vía javascript.js -->
+                        <!-- Mientras JS carga, se muestra un mensaje de carga -->
+                        <div class="text-center py-12">
+                            <i class="fa-solid fa-gear text-cyber-cyan text-4xl animate-spin mb-4"></i>
+                            <p class="text-gray-400 text-lg">Cargando formulario de reserva...</p>
+                        </div>
+                    </div>
+
+
+                    <!-- Info Sidebar -->
+                    <div class="lg:col-span-4 space-y-6">
+                        <!-- Rules Highlight Card -->
+                        <div class="cyber-card p-6 cyber-border-red">
+                            <h3 class="cyber-title text-xl text-white mb-4 border-b border-gray-700 pb-2">
+                                <i class="fa-solid fa-gavel text-cyber-red mr-2"></i>REGLAS DE ATENCIÓN
+                            </h3>
+                            <ul class="space-y-3 text-sm text-gray-300">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-user-check text-cyber-red mt-1"></i>
+                                    <span><strong>Prioridad:</strong> Los clientes con cita agendada se atienden inmediatamente a su hora.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-users text-cyber-red mt-1"></i>
+                                    <span><strong>Fila Presencial:</strong> Puedes venir sin cita, pero serás atendido según cupos disponibles del día.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-stopwatch text-cyber-red mt-1"></i>
+                                    <span><strong>Límite Diario:</strong> Máximo 30 bicicletas atendidas por jornada.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-truck-ramp-box text-cyber-red mt-1"></i>
+                                    <span><strong>Repuestos Especiales:</strong> 3 días de espera en piezas sobre pedido.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+
+                        <!-- Live Bookings Counter Mock Widget -->
+                        <div class="cyber-card p-6 border border-cyber-blue">
+                            <h4 class="font-orbitron text-sm text-cyber-cyan tracking-widest uppercase mb-2">RESUMEN DEL DÍA</h4>
+                            <div class="text-3xl font-black text-white font-orbitron mb-1" id="today-counter">0 / 30</div>
+                            <p class="text-xs text-gray-400">Cupos reservados hoy en el sistema. Se actualiza en tiempo real.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CONTACT & LOCATION SECTION -->
+        <section id="contacto" class="py-20 bg-cyber-panel/40 border-t border-cyber-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="inline-block bg-cyber-blue/20 text-cyber-cyan border border-cyber-blue px-3 py-1 rounded text-xs font-bold tracking-widest uppercase mb-4">
+                            UBICACIÓN Y CONTACTO
+                        </div>
+                        <h2 class="cyber-title text-3xl sm:text-5xl font-black text-white mb-6">
+                            ¿DÓNDE ENCONTRARNOS?
+                        </h2>
+                        <p class="text-gray-300 text-lg mb-8">
+                            Estamos listos para recibir tu bicicleta y dejarla como nueva. Contáctanos o visítanos directamente en nuestro taller.
+                        </p>
+
+
+                        <div class="space-y-6">
+                            <!-- Location -->
+                            <div class="flex items-start gap-4 p-4 bg-cyber-grayDark rounded border border-gray-800">
+                                <div class="p-3 bg-cyber-red/20 text-cyber-red rounded text-xl">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-white text-lg">Dirección del Taller</h3>
+                                    <p class="text-gray-300 text-sm">Intercepción 3ª Calle Oriente y 13ª Avenida sur, Ciudad Gótica.</p>
+                                </div>
+                            </div>
+
+
+                            <!-- Phone -->
+                            <div class="flex items-start gap-4 p-4 bg-cyber-grayDark rounded border border-gray-800">
+                                <div class="p-3 bg-cyber-blue/20 text-cyber-cyan rounded text-xl">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-white text-lg">Línea Directa / WhatsApp</h3>
+                                    <p class="text-gray-300 text-sm">+503 911</p>
+                                </div>
+                            </div>
+
+
+                            <!-- Schedule -->
+                            <div class="flex items-start gap-4 p-4 bg-cyber-grayDark rounded border border-gray-800">
+                                <div class="p-3 bg-cyber-red/20 text-cyber-red rounded text-xl">
+                                    <i class="fa-solid fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-white text-lg">Horario de Atención</h3>
+                                    <p class="text-gray-300 text-sm">Todos los días de <strong>6:00 A.M. a 4:00 P.M.</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Simulated Cyber Map Visual -->
+                    <div class="cyber-card p-4 cyber-border-blue h-96 relative flex flex-col justify-between overflow-hidden">
+                        <div class="absolute inset-0 opacity-30 bg-cover bg-center" style="background-image: radial-gradient(#0055B8 1px, transparent 1px); background-size: 16px 16px;"></div>
+
+
+                        <div class="relative z-10 flex justify-between items-center bg-cyber-grayDark/80 p-3 rounded border border-gray-700">
+                            <span class="font-orbitron text-xs text-cyber-cyan"><i class="fa-solid fa-crosshairs text-cyber-red mr-1"></i> GPS: CIUDAD GÓTICA HUB</span>
+                            <span class="text-xs bg-cyber-blue text-white px-2 py-0.5 rounded font-bold">SOLUS HQ</span>
+                        </div>
+
+
+                        <!-- Map Simulated Node Icon -->
+                        <div class="relative z-10 my-auto text-center">
+                            <div class="inline-relative">
+                                <div class="w-16 h-16 mx-auto bg-cyber-red text-white rounded-full flex items-center justify-center text-2xl shadow-lg border-2 border-white animate-bounce">
+                                    <i class="fa-solid fa-wrench"></i>
+                                </div>
+                                <div class="mt-4 bg-cyber-panel/90 border border-cyber-cyan p-3 rounded max-w-xs mx-auto shadow-xl">
+                                    <span class="text-xs font-bold text-cyber-cyan block uppercase">Taller Solus HQ</span>
+                                    <span class="text-xs text-gray-300">3ª Calle Oriente & 13ª Av. Sur</span>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="relative z-10 bg-cyber-grayDark/90 p-3 rounded text-center text-xs text-gray-400">
+                            Estacionamiento seguro para bicicletas disponible
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="bg-cyber-grayDark border-t border-cyber-border py-8 text-center text-sm text-gray-500">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="cyber-title text-base text-gray-300 mb-2">TALLER SOLUS — SOLUCIONES MECÁNICAS</p>
+            <p class="text-xs text-gray-400 mb-4">Mantenimiento & Reparación de Bicicletas con Garantía de 1 Año.</p>
+            <p class="text-xs text-gray-400">&copy; <span id="year-span"></span> Taller Solus. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+
+    <!-- Enlace al archivo JavaScript externo: aquí es donde se carga toda la lógica de citas -->
+    <script src="javascript.js"></script>
+</body>
+
+
+</html>

@@ -1,0 +1,454 @@
+/* ===================================================
+   ESTILO.CSS - Hoja de estilos personalizada para Taller Solus
+   Este archivo contiene todos los CSS personalizados
+   que antes estaban dentro de la etiqueta <style>
+   en el archivo HTML.
+   =================================================== */
+
+
+/* ===============================================
+   Estilos base del cuerpo de la página
+   - Fuente general: Rajdhani (definida en el HTML)
+   - Fondo oscuro con grid cyber
+   - Color de texto claro
+   - Sin scroll horizontal
+   =============================================== */
+body {
+    font-family: 'Rajdhani', sans-serif;
+    background-color: #070A12;
+    color: #E5E7EB;
+    overflow-x: hidden;
+}
+
+
+/* ===============================================
+   TÍTULO CYBER: Fuente Orbitron con sombras
+   brillantes en rojo y azul (efecto glow)
+   Se aplica a todos los elementos con clase
+   cyber-title para darles el aspecto Optimus Prime
+   =============================================== */
+.cyber-title {
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(229, 9, 20, 0.6), 0 0 20px rgba(0, 85, 85, 0.4);
+}
+
+
+/* ===============================================
+   BORDE CYBER ROJO: Borde sólido rojo con sombra
+   brillante. Se usa en tarjetas y elementos
+   destacados para resaltarlos.
+   =============================================== */
+.cyber-border-red {
+    border: 2px solid #E50914;
+    box-shadow: 0 0 12px rgba(229, 9, 20, 0.35);
+}
+
+
+/* ===============================================
+   BORDE CYBER AZUL: Borde sólido azul con sombra
+   brillante. Se usa en tarjetas de mantenimiento
+   y formularios.
+   =============================================== */
+.cyber-border-blue {
+    border: 2px solid #0055B8;
+    box-shadow: 0 0 12px rgba(0, 85, 184, 0.35);
+}
+
+
+/* ===============================================
+   TARJETA CYBER: Fondo con degradado oscuro,
+   bordes recortados en diagonal (clip-path)
+   para dar un aspecto futurista y tecnológico.
+   =============================================== */
+.cyber-card {
+    background: linear-gradient(135deg, rgba(17, 24, 39, 0.95) 0%, rgba(11, 15, 25, 0.98) 100%);
+    clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+}
+
+
+/* ===============================================
+   BOTÓN ROJO CYBER: Degradado rojo con forma
+   recortada en las esquinas. Efecto hover con
+   sombra brillante y leve elevación.
+   =============================================== */
+.cyber-btn-red {
+    background: linear-gradient(90deg, #E50914 0%, #B20710 100%);
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    transition: all 0.3s ease;
+}
+
+.cyber-btn-red:hover {
+    box-shadow: 0 0 20px rgba(229, 9, 20, 0.7);
+    transform: translateY(-2px);
+}
+
+
+/* ===============================================
+   BOTÓN AZUL CYBER: Degradado azul con forma
+   recortada en las esquinas. Efecto hover con
+   sombra brillante y leve elevación.
+   =============================================== */
+.cyber-btn-blue {
+       background: linear-gradient(90deg, #0055B8 0%, #002B66 100%);
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    transition: all 0.3s ease;
+}
+
+.cyber-btn-blue:hover {
+    box-shadow: 0 0 20px rgba(0, 85, 184, 0.7);
+    transform: translateY(-2px);
+}
+
+
+/* ===============================================
+   FONDO DE GRILLA TECH: Patrón de líneas
+   horizontales y verticales semitransparentes
+   en rojo y azul para simular un entorno cyber
+   =============================================== */
+.cyber-bg-grid {
+    background-size: 40px 40px;
+    background-image:
+        linear-gradient(to right, rgba(0, 85, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(229, 9, 20, 0.08) 1px, transparent 1px);
+}
+
+
+/* ===============================================
+   SCROLLBAR PERSONALIZADO: Barra de desplazamiento
+   con fondo oscuro y pulgar azul que se vuelve
+   rojo al pasar el mouse.
+   =============================================== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #070A12;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #0055B8;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #E50914;
+}
+
+
+/* ===============================================
+   ANIMACIÓN DE ESCALA PARA MODALES: Efecto de
+   aparición suave (zoom in) para el modal de
+   confirmación de reserva.
+   =============================================== */
+@keyframes scaleUp {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.animate-scaleUp {
+    animation: scaleUp 0.3s ease-out;
+}
+
+
+/* ===============================================
+   ESTILOS PARA MENSAJES DE ERROR INLINE:
+   Texto rojo con glow sutil debajo de los
+   campos del formulario cuando hay un error de
+   validación.
+   =============================================== */
+.cyber-error-msg {
+    color: #E50914;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-top: 0.25rem;
+    display: block;
+    text-shadow: 0 0 5px rgba(229, 9, 20, 0.5);
+    animation: fadeIn 0.2s ease-in;
+}
+
+/* Animación de aparición suave para mensajes de error */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ===============================================
+   ESTILOS PARA LA LISTA DE SERVICIOS:
+   Cada ítem de la lista tiene un borde inferior
+   sutil y efecto hover para indicar interactividad.
+   =============================================== */
+#lista_servicios li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    background: rgba(11, 15, 25, 0.6);
+    border: 1px solid #1F2937;
+    border-radius: 0.375rem;
+    transition: all 0.2s ease;
+}
+
+#lista_servicios li:hover {
+    border-color: #0055B8;
+    background: rgba(0, 85, 184, 0.1);
+}
+
+
+/* ===============================================
+   ESTILOS PARA EL BOTÓN "AGREGAR SERVICIO":
+   Botón secundario con borde azul y fondo
+   transparente. Efecto hover con relleno azul.
+   =============================================== */
+.btn-agregar-servicio {
+    background: transparent;
+    border: 2px solid #0055B8;
+    color: #00F0FF;
+    padding: 0.5rem 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+    letter-spacing: 1px;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-agregar-servicio:hover {
+    background: rgba(0, 85, 184, 0.3);
+    box-shadow: 0 0 15px rgba(0, 85, 184, 0.5);
+}
+
+
+/* ===============================================
+   ESTILOS PARA EL BOTÓN "ELIMINAR SERVICIO":
+   Botón pequeño rojo dentro de cada ítem de
+   servicio. Efecto hover con brillo rojo.
+   =============================================== */
+.btn-eliminar-servicio {
+    background: transparent;
+    border: 1px solid #E50914;
+    color: #E50914;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-eliminar-servicio:hover {
+    background: rgba(229, 9, 20, 0.3);
+    box-shadow: 0 0 10px rgba(229, 9, 20, 0.4);
+}
+
+
+/* ===============================================
+   ESTILOS PARA EL TOTAL DE SERVICIOS:
+   Texto destacado con color cian y glow,
+   muestra el acumulado en tiempo real.
+   =============================================== */
+.total-display {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #00F0FF;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+    padding: 1rem;
+    background: rgba(0, 240, 255, 0.05);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    border-radius: 0.375rem;
+    text-align: center;
+}
+
+
+/* ===============================================
+   ESTILOS PARA LA BARRA DE CAPACIDAD:
+   Barra de progreso con degradado rojo/azul
+   que muestra el porcentaje de ocupación del día.
+   =============================================== */
+.capacity-bar-container {
+    background: #1F2937;
+    border-radius: 9999px;
+    height: 0.75rem;
+    overflow: hidden;
+    position: relative;
+}
+
+.capacity-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0055B8, #E50914);
+    transition: width 0.5s ease-out;
+    border-radius: 9999px;
+}
+
+
+/* ===============================================
+   ESTILOS PARA EL MENSAJE DE CONFIRMACIÓN:
+   Contenedor oculto por defecto que se muestra
+   cuando la reserva se confirma exitosamente.
+   =============================================== */
+#div_confirmacion {
+    display: none;
+}
+
+
+/* ===============================================
+   ESTILOS PARA LOS SELECTORES DE FECHA:
+   Selects con fondo oscuro, borde sutil y
+   efecto focus con glow cian.
+   =============================================== */
+select.cyber-select {
+    background: #0B0F19;
+    border: 1px solid #1F2937;
+    color: #E5E7EB;
+    padding: 0.75rem;
+    border-radius: 0.375rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+select.cyber-select:focus {
+    outline: none;
+    border-color: #00F0FF;
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+}
+
+/* Deshabilitar visualmente las opciones no seleccionables */
+select.cyber-select option:disabled {
+    color: #6B7280;
+    background: #1F2937;
+}
+
+
+/* ===============================================
+   ESTILOS PARA EL INPUT DE NOMBRE:
+   Input con fondo oscuro, borde sutil y
+   efecto focus con glow cian.
+   =============================================== */
+input.cyber-input {
+    background: #0B0F19;
+    border: 1px solid #1F2937;
+    color: #E5E7EB;
+    padding: 0.75rem;
+    border-radius: 0.375rem;
+    font-weight: bold;
+    width: 100%;
+    transition: all 0.2s ease;
+}
+
+input.cyber-input:focus {
+    outline: none;
+    border-color: #00F0FF;
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+}
+
+input.cyber-input.error {
+    border-color: #E50914;
+    box-shadow: 0 0 8px rgba(229, 9, 20, 0.4);
+}
+
+
+/* ===============================================
+   ESTILOS PARA EL INPUT DE TELÉFONO:
+   Mismo estilo que el input de nombre.
+   =============================================== */
+input.cyber-input-phone {
+    background: #0B0F19;
+    border: 1px solid #1F2937;
+    color: #E5E7EB;
+    padding: 0.75rem;
+    border-radius: 0.375rem;
+    font-weight: bold;
+    width: 100%;
+    transition: all 0.2s ease;
+}
+
+input.cyber-input-phone:focus {
+    outline: none;
+    border-color: #00F0FF;
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+}
+
+input.cyber-input-phone.error {
+    border-color: #E50914;
+    box-shadow: 0 0 8px rgba(229, 9, 20, 0.4);
+}
+
+
+/* ===============================================
+   ESTILOS PARA EL SELECTOR DE SERVICIOS:
+   Mismo estilo que los selects de fecha.
+   =============================================== */
+select.cyber-select-servicio {
+    background: #0B0F19;
+    border: 1px solid #1F2937;
+    color: #E5E7EB;
+    padding: 0.75rem;
+    border-radius: 0.375rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+select.cyber-select-servicio:focus {
+    outline: none;
+    border-color: #00F0FF;
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+}
+
+
+/* ===============================================
+   ESTILOS PARA EL FORMULARIO DE CITA:
+   Contenedor principal con padding y bordes
+   cyber. Se aplica al div con id "formulario_cita".
+   =============================================== */
+#formulario_cita {
+    padding: 1rem;
+}
+
+
+/* ===============================================
+   ESTILOS PARA LA SECCIÓN DE RESERVAR:
+   Asegura que el formulario se vea bien dentro
+   del grid de 12 columnas.
+   =============================================== */
+#reservar .lg\:col-span-8 {
+    min-height: 600px;
+}
+
+
+/* ===============================================
+   ESTILOS RESPONSIVE:
+   Ajustes para pantallas pequeñas.
+   =============================================== */
+@media (max-width: 768px) {
+    .cyber-title {
+        letter-spacing: 1px;
+    }
+
+    #formulario_cita {
+        padding: 0.5rem;
+    }
+
+    .total-display {
+        font-size: 1.25rem;
+    }
+}
